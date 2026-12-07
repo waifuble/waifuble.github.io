@@ -250,8 +250,7 @@ code { font-family: "Courier New", Courier, monospace; }
 .project h1 { font-size: 2.2rem; margin: 0 0 1rem; }
 .project h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 
-/* ---------- resume / footer ---------- */
-.resume-section p { color: var(--muted); }
+/* ---------- footer ---------- */
 
 .site-footer {
   max-width: 760px;
@@ -273,3 +272,8 @@ code { font-family: "Courier New", Courier, monospace; }
   table { font-size: 0.85rem; }
   th, td { padding: 0.55rem 0.7rem; }
 }
+
+/* ---------- skills ---------- */
+.skill-group { margin: 1.25rem 0; }
+.skill-group h3 { margin: 0 0 0.35rem; font-size: 1.05rem; color: var(--accent-dark); }
+.skill-group p { color: var(--muted); margin: 0; }
