@@ -75,6 +75,14 @@
   <h3>Something extra</h3>
   <p>Below is my calculation of the general pull-ups for this project. I noticed in my reading of making systems this was a step used in order to not fry their boards. This is unnecessary for my hobby project, but included in here incase anyone is curious.</p>
 
+  <p>Given \(Vcc = 3.3V\)</p>
+  <p>\(C_b = 69.5pF\) (15cm wire) \(\cdot \sim 4 = 278pF\)</p>
+  <p>\(Vol_{max} = 0.4V\) since \((Vcc \sim 3.3V > 2V)\) (from TI chart.)</p>
+
+  \[ Rp_{max} = \frac{t_r}{0.8473 \cdot C_b} = \frac{300 \cdot 10^{-9}}{0.8473 \cdot 278 \cdot 10^{-12}} = 1273.62 \, \Omega \]
+
+  \[ Rp_{min} = \frac{Vcc - Vol_{max}}{IOL} = \frac{(3.3V - 0.4V)}{3 \cdot 10^{-3}} = 966.667 \sim \Omega \]
+
 </main>
 
 <footer class="site-footer">
