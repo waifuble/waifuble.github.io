@@ -19,6 +19,4 @@ GitHub Pages (Settings → Pages → Deploy from branch) to go live.
 - Equations render with KaTeX loaded from the jsDelivr CDN — needs internet
   access at view time, no build step required.
 - Photo slots are dashed placeholder blocks; swap in real build photos later.
-- Content mirrors the Notion "Miki Dalit Portfolio" pages (Oct 2026), wording
-  kept as-is. If the About copy or project status changes, update the HTML
-  directly — it's all hand-editable.
+
