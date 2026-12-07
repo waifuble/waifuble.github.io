@@ -75,13 +75,20 @@
   <p>For machine monitoring, I am using the mechanical movement used from the values of the Modulino Movement for delta KE, and the Modulino Thermo temperature values for delta U for internal energy. The issue with this equation is that it is not dimensionally accurate, which is why there is a proxy, dimension-less k value. I am trying to put the total value as Watts, so below is how I derived this to be dimensionally accurate.</p>
 
   <h3>Dimensional Analysis of the SLI:</h3>
-  <ul>
-    <li>include k * w^2 * gnet^2 * Toffset equation</li>
-  </ul>
 
-  \[ 1\,W = 1 \frac{(kg \cdot m)}{s^3} = [mass]^2[length]^2[time]^{-3} \]
+  \[ SLI = [T]^{-2} \cdot [L]^2[T]^{-4} \]
 
-  \[ SLI = 0 \cdot ([T]^{-1})^{-2} \cdot ([L][T]^{-2})^2 \cdot 0 \]
+  \[ SLI = [L]^2 [T]^{-6} \]
+
+  <p>We want to convert "SLI" into watts:</p>
+
+  \[ Watts = \frac{joule}{seconds} = \frac{kg \cdot m^2}{s^3} = [M][L][T]^{-3} \]
+
+  \[ [M][L]^2[T]^{-3} = [L]^2[T]^{-6} \cdot k \]
+
+  \[ [M][L]^2[T]^{-3} = [L]^2[T]^{-6} \cdot [M][T]^3 \]
+
+  \[ k = [M][T]^3 \]
 
 </main>
 
