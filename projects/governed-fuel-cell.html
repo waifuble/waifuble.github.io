@@ -6,9 +6,6 @@
   <title>Governed Fuel Cell Project — Miki Dalit</title>
   <meta name="description" content="ESP32-based fuel-cell control system: isothermal steady-flow control via temperature/humidity monitoring, fan heat rejection, and dew-point condensate management.">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
 
@@ -53,16 +50,16 @@
 
   <h2>The Logic &amp; Calculation Framework</h2>
 
-  \[ \Delta H = Q - W_e \]
-  \[ \Delta H + W_e = Q \]
-  \[ W_e = nFE \]
-  \[ \Delta H + nFE = Q \]
+  <div class="equation">ΔH = Q − W<sub>e</sub></div>
+  <div class="equation">ΔH + W<sub>e</sub> = Q</div>
+  <div class="equation">W<sub>e</sub> = nFE</div>
+  <div class="equation">ΔH + nFE = Q</div>
 
   <p>If T &gt; 25 C, motor fan ON.</p>
   <p>(Fan) PIN 13 = Qcalc</p>
   <p>Since Q is a unit of energy, this Qcalc is then changed to a PWM value for the ESP32 by:</p>
 
-  \[ PWM_{Signal} = k \cdot (T_{measured} - T_{target}) \]
+  <div class="equation">PWM<sub>Signal</sub> = k · (T<sub>measured</sub> − T<sub>target</sub>)</div>
 
   <h3>Enthalpy Management: Isothermal Heat Rejection</h3>
   <p>To prevent the fuel cell from overheating, the system relates Gibbs Free Energy to the change in enthalpy. The ESP32 calculates the required heat rejection (Qcalc, derived from Q above) to maintain an isothermal state. This value is then mapped to the Fan (DC Motor) speed, which acts as a dynamic heat sink to exhaust excess thermal energy generated during the electrochemical reaction.</p>
@@ -90,7 +87,13 @@
   <p><strong>The Logic:</strong> If the measured temperature T &lt;= Tdp, the air is saturated and condensation is imminent.</p>
   <p><strong>The Action:</strong> The ESP32 triggers a Servo-controlled valve to open, venting the system and removing liquid water to maintain the entropy balance.</p>
 
-  \[ \text{If DPS} \geq \text{T, open valve (PIN 18)} \]
+  <div class="equation">If DPS ≥ T, open valve (PIN 18)</div>
+
+  <h3>General Pull-Up Calcs</h3>
+  <div class="equation">C<sub>b</sub> = ΣWire + ΣSensors + ΣMotors</div>
+  <div class="equation">C<sub>b</sub> = (26pF + 50pF) · 4 = 304pF</div>
+  <div class="equation">Rp<sub>(max)</sub> = <span class="frac"><span>300 · 10<sup>−9</sup></span><span>.8473 · 304 · 10<sup>−12</sup></span></span> = 1164.69Ω</div>
+  <div class="equation">Rp<sub>(min)</sub> = <span class="frac"><span>3.3V − 0.4V</span><span>3 · 10<sup>−3</sup></span></span> = 966.667Ω</div>
 
 </main>
 

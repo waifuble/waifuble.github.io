@@ -6,9 +6,6 @@
   <title>Mini Battery Cell Production — Miki Dalit</title>
   <meta name="description" content="Simulated battery-cell production line: jellyroll winding quality checks with a PASS/FAIL diverter servo.">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
 </head>
 <body>
 
@@ -24,14 +21,12 @@
 <main class="project">
   <div class="page-cover"><img src="../images/cover-battery.jpg" alt="NASA transonic tunnel"></div>
   <p class="crumb"><a href="../index.html">← Home</a></p>
-  <span class="badge">On hold</span>
   <h1>Mini Battery Cell Production</h1>
 
   <div class="callout">
     <span class="callout-icon">🔋</span>
     <div>
       <p>This project simulates the manufacturing process of a battery cell, focusing on the precision required for "jellyroll" winding. The system aims to replicate industrial standards by wrapping copper coils around a cylindrical base to act as an anode and cathode. By monitoring linear web speed and environmental conditions, the project determines the quality of each cell, using a diverter mechanism to sort them into "PASS" or "FAIL" categories based on uniform layering and manufacturing constraints.</p>
-      <p><strong>This project has been put on hold as I have been busy T_T</strong></p>
     </div>
   </div>
 
@@ -60,28 +55,28 @@
   <h3>Quality Metric 1: Linear Web Speed</h3>
   <p>To ensure the membrane is not wrapped too tightly or loosely, the system calculates the speed relative to the increasing diameter of the coil:</p>
 
-  \[ LWS = \frac{dps \cdot \pi \cdot D}{360} \]
+  <div class="equation">LWS = <span class="frac"><span>dps · π · D</span><span>360</span></span></div>
 
   <p>If the calculated speed deviates from the target V_target, or if the tension becomes non-uniform, the cell is flagged.</p>
 
   <h3>Quality Metric 2: Environmental Check</h3>
   <p>The system uses the Modulino sensor to monitor <strong>Relative Humidity (RH)</strong>. High humidity can compromise the integrity of the materials or the "checks" during the winding process.</p>
 
-  \[ Tdew = T - \frac{100 - rH}{5} \]
+  <div class="equation">Tdew = T − <span class="frac"><span>100 − rH</span><span>5</span></span></div>
 
-  \[ \text{IF } (V_{web} \approx V_{target}) \text{ AND } (RH < RH_{max}) : \text{PASS (Servo actuates to "Success" lane)} \]
-  \[ \text{IF } (V_{web} \neq V_{target}) \text{ OR } (RH \ge RH_{max}) : \text{FAIL (Servo actuates to "Diverter" lane)} \]
+  <div class="equation">IF (V<sub>web</sub> ≈ V<sub>target</sub>) AND (RH &lt; RH<sub>max</sub>) : PASS (Servo actuates to "Success" lane)</div>
+  <div class="equation">IF (V<sub>web</sub> ≠ V<sub>target</sub>) OR (RH ≥ RH<sub>max</sub>) : FAIL (Servo actuates to "Diverter" lane)</div>
 
   <h3>Something extra</h3>
   <p>Below is my calculation of the general pull-ups for this project. I noticed in my reading of making systems this was a step used in order to not fry their boards. This is unnecessary for my hobby project, but included in here incase anyone is curious.</p>
 
-  <p>Given \(Vcc = 3.3V\)</p>
-  <p>\(C_b = 69.5pF\) (15cm wire) \(\cdot \sim 4 = 278pF\)</p>
-  <p>\(Vol_{max} = 0.4V\) since \((Vcc \sim 3.3V > 2V)\) (from TI chart.)</p>
+  <p>Given Vcc = 3.3V</p>
+  <p>C<sub>b</sub> = 69.5pF (15cm wire) · ~4 = 278pF</p>
+  <p>Vol<sub>max</sub> = 0.4V since (Vcc ~ 3.3V &gt; 2V) (from TI chart.)</p>
 
-  \[ Rp_{max} = \frac{t_r}{0.8473 \cdot C_b} = \frac{300 \cdot 10^{-9}}{0.8473 \cdot 278 \cdot 10^{-12}} = 1273.62 \, \Omega \]
+  <div class="equation">Rp<sub>max</sub> = <span class="frac"><span>t<sub>r</sub></span><span>0.8473 · C<sub>b</sub></span></span> = <span class="frac"><span>300 · 10<sup>−9</sup></span><span>0.8473 · 278 · 10<sup>−12</sup></span></span> = 1273.62 Ω</div>
 
-  \[ Rp_{min} = \frac{Vcc - Vol_{max}}{IOL} = \frac{(3.3V - 0.4V)}{3 \cdot 10^{-3}} = 966.667 \sim \Omega \]
+  <div class="equation">Rp<sub>min</sub> = <span class="frac"><span>Vcc − Vol<sub>max</sub></span><span>IOL</span></span> = <span class="frac"><span>(3.3V − 0.4V)</span><span>3 · 10<sup>−3</sup></span></span> = 966.667 ~ Ω</div>
 
   <p>Reference: <a href="https://www.ti.com/lit/an/slva689a/slva689a.pdf">TI application report SLVA689A, I2C Bus Pullup Resistor Calculation</a>.</p>
 

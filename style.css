@@ -277,3 +277,9 @@ code { font-family: "Courier New", Courier, monospace; }
 .skill-group { margin: 1.25rem 0; }
 .skill-group h3 { margin: 0 0 0.35rem; font-size: 1.05rem; color: var(--accent-dark); }
 .skill-group p { color: var(--muted); margin: 0; }
+
+/* ---------- static equations (no JS required) ---------- */
+.equation { text-align: center; font-size: 1.1rem; margin: 1.25rem 0; overflow-x: auto; padding: 0.25rem 0; }
+.equation .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 0.2em; }
+.equation .frac > span { display: block; padding: 0 0.35em; line-height: 1.35; }
+.equation .frac > span:first-child { border-bottom: 1px solid currentColor; }
